@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <link rel="stylesheet" th:href="@{/IndexStyle.css}">
+    <meta charset="UTF-8">
+    <title>🚢Battleship</title>
+</head>
+<body>
+
+<div class="board-wrapper">
+    <div class="board-grid">
+
+        <!-- Empty corner -->
+        <div class="corner"></div>
+
+        <!-- Column labels -->
+        <span class="index-label" th:each="col : ${#numbers.sequence(0, 9)}"
+              th:text="${#strings.substring('ABCDEFGHIJ', col, col + 1)}"></span>
+
+        <!-- Rows -->
+        <th:block th:each="row : ${#numbers.sequence(0, 9)}">
+
+            <!-- Row label -->
+            <span class="index-label" th:text="${row + 1}"></span>
+
+            <!-- Row cells -->
+            <button th:each="col : ${#numbers.sequence(0, 9)}"
+                    class="slot"
+                    th:attr="data-row=${row}, data-col=${col}">
+            </button>
+
+        </th:block>
+
+    </div>
+</div>
+
+</body>
+</html>

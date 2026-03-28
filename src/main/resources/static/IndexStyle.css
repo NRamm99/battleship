@@ -1,0 +1,54 @@
+body {
+    background: #748cab;
+}
+
+.board-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.board-grid {
+    display: grid;
+    grid-template-columns: 70px repeat(10, 70px);
+    grid-template-rows: 70px repeat(10, 70px);
+    gap: 1px;
+}
+
+/* Labels on the grid*/
+.board-grid span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* Empty top-left corner */
+.corner {
+    width: 40px;
+    height: 40px;
+}
+
+.slot {
+    width: 70px;
+    height: 70px;
+
+    background-color: #3e5c76;
+    border: none;
+    outline: none;
+
+    transition-duration: 0.2s;
+}
+
+.slot:hover {
+    cursor: pointer;
+    background-color: #1d2d44;
+
+}
+
+.index-label {
+    font-weight: bold;
+    font-size: x-large;
+    color: #f0ebd8;
+}
